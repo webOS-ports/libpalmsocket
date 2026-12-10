@@ -837,6 +837,23 @@ PmSockIsClosed(const PmSockIOChannel* const ch)
 /* ==========================================================================
  * ==========================================================================
  */
+int
+PmSockGetFD(const PmSockIOChannel* const ch)
+{
+    PSL_ASSERT(ch);
+
+    int const fd = psl_chan_fsm_get_fd(ch->pFsm);
+
+    PSL_LOG_DEBUG("%s (ch=%p): fd=%d", __func__, ch, fd);
+
+    return fd;
+}
+
+
+
+/* ==========================================================================
+ * ==========================================================================
+ */
 PslError
 PmSockCreateWatch(PmSockIOChannel*  const ch,
                   GIOCondition      const conditions,

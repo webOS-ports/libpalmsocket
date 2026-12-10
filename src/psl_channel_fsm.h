@@ -221,6 +221,19 @@ psl_chan_fsm_is_closed(const PslChanFsm* pFsm);
 
 
 /**
+ * Returns the FSM's comms file descriptor, or PSL_INVALID_FD
+ * (-1) when it has none: before the socket is created (or a
+ * connected fd is set), and once the FSM is closed.
+ * 
+ * @param pFsm
+ * 
+ * @return int
+ */
+int
+psl_chan_fsm_get_fd(const PslChanFsm* pFsm);
+
+
+/**
  * Returns a pointer to the FSM's PmSockThreadContext instance
  * without incrementing its reference count.
  * 

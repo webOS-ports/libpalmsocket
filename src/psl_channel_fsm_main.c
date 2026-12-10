@@ -298,6 +298,19 @@ psl_chan_fsm_is_closed(const PslChanFsm* const pFsm)
 /** ========================================================================
  * =========================================================================
  */
+int
+psl_chan_fsm_get_fd(const PslChanFsm* const pFsm)
+{
+    PSL_ASSERT(pFsm);
+
+    return pFsm->fd;
+}
+
+
+
+/** ========================================================================
+ * =========================================================================
+ */
 PmSockThreadContext*
 psl_chan_fsm_peek_thread_ctx(PslChanFsm* const pFsm)
 {

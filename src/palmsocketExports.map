@@ -30,6 +30,7 @@
     PmSockResumePlain;
     PmSockShutSocket;
     PmSockIsClosed;
+    PmSockGetFD;
     PmSockCreateWatch;
     PmSockWatchUpdate;
     PmSockHostLookupNew;

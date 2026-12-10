@@ -1542,6 +1542,30 @@ PmSockIsClosed(const PmSockIOChannel* channel);
 
 
 /**
+ * PmSockGetFD(): Returns the file descriptor that the channel
+ * uses for communication, e.g. to set socket options such as
+ * SO_KEEPALIVE on it.
+ * 
+ * Use this instead of g_io_channel_unix_get_fd(): a
+ * PmSockIOChannel is not a GLib unix channel, so that function
+ * does not return its file descriptor.
+ * 
+ * The file descriptor remains owned by the channel: do not
+ * close it, and do not read from or write to it directly.
+ * 
+ * @param channel Non-NULL pointer to a PmSockIOChannel instance
+ *                to which you hold a reference
+ * 
+ * @return int The file descriptor; -1 when the channel has none
+ *         yet (the socket is created when connection
+ *         establishment starts, see PmSockConnectPlain() and
+ *         PmSockConnectCrypto()), or no longer (it is closed).
+ */
+int
+PmSockGetFD(const PmSockIOChannel* channel);
+
+
+/**
  * palmsocket watch type.  Instances of this type are
  * instantiated via PmSockCreateWatch().  A pointer to
  * PmSockWatch may be cast to GSource pointer for use with
